@@ -1,0 +1,273 @@
+/* Calepin : direction artistique « carnet de scores », pensée pour une lecture facile. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("../fonts/patrick-hand-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("../fonts/patrick-hand-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --encre: #1F2A44;
+  --papier: #FBF7EC;
+  --blanc: #FFFFFF;
+  --doux: #3D4660;
+  --surligneur: #FCE7A6;
+  --rouge: #B3261E;
+  --marge: #E3A39C;
+  --trait: #9AA3B5;
+  --quadrillage: #E4EAF1;
+  --fond-tableau: #F4F1E8;
+  --vert: #14532A;
+  --vert-fond: #E3F1E4;
+  --inactif: #D9D6CE;
+  --rayon: 0.75rem;
+  font-size: 100%;
+}
+:root[data-taille="grande"] { font-size: 115%; }
+:root[data-taille="tres-grande"] { font-size: 130%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--encre);
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(90deg, transparent 1.75rem, var(--marge) 1.75rem, var(--marge) calc(1.75rem + 2px), transparent calc(1.75rem + 2px)),
+    linear-gradient(var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+  background-size: 100% 100%, 1.5rem 1.5rem, 1.5rem 1.5rem;
+}
+
+:root[data-contraste="oui"] body { background: var(--blanc); color: #000000; }
+:root[data-contraste="oui"] { --encre: #000000; --doux: #1A1A1A; --trait: #4D4D4D; }
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: calc(1.5rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) calc(2.75rem + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+main:focus { outline: none; }
+
+h1 {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin: 0;
+}
+h1:focus { outline: none; }
+h2 { font-size: 1.25rem; margin: 0.25rem 0 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.petit { font-size: 1.125rem; color: var(--doux); font-weight: 400; margin: 0; }
+.fort { font-weight: 700; margin: 0; font-size: 1.25rem; }
+.mini { display: block; font-size: 0.95rem; font-weight: 400; color: var(--doux); }
+
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.evitement {
+  position: absolute; left: 0.5rem; top: -4rem;
+  background: var(--encre); color: var(--papier);
+  padding: 0.75rem 1rem; border-radius: var(--rayon); z-index: 10;
+}
+.evitement:focus { top: 0.5rem; }
+
+:focus-visible { outline: 4px solid #1D4ED8; outline-offset: 3px; }
+
+/* Boutons */
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 4rem; padding: 0.75rem 1rem;
+  border-radius: var(--rayon); border: 3px solid var(--encre);
+  font-size: 1.375rem; font-weight: 700; text-align: center;
+  background: var(--blanc); color: var(--encre);
+}
+.btn-principal { background: var(--encre); color: var(--papier); }
+.btn-danger { border-color: var(--rouge); color: var(--rouge); }
+.btn:disabled { background: var(--inactif); border-color: var(--inactif); color: var(--doux); cursor: not-allowed; }
+.btn:active, .puce:active, .touche:active, .carre:active { transform: translateY(1px); }
+
+.retour {
+  align-self: flex-start; min-height: 3rem; padding: 0 0.5rem 0 0;
+  background: none; border: 0; font-weight: 700; font-size: 1.25rem; color: var(--encre);
+}
+
+.carte {
+  background: var(--blanc); border: 2px solid var(--encre); border-radius: 0.875rem;
+  padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+}
+
+/* Listes de jeux et historique */
+#liste-jeux { display: flex; flex-direction: column; gap: 0.75rem; }
+#liste-jeux h2 { margin-top: 0.75rem; }
+.liste { display: flex; flex-direction: column; gap: 0.75rem; }
+.ligne {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; min-height: 4.75rem; padding: 0.625rem 1rem; text-align: left;
+  background: var(--blanc); border: 2px solid var(--encre); border-radius: var(--rayon);
+}
+.ligne-textes { display: flex; flex-direction: column; }
+.ligne-nom { font-size: 1.375rem; font-weight: 700; }
+.ligne-detail { font-size: 1.0625rem; color: var(--doux); }
+.chevron { font-size: 2rem; font-weight: 700; line-height: 1; }
+
+/* Champs */
+.champ-label { font-weight: 700; }
+.champ {
+  width: 100%; min-height: 3.75rem; padding: 0 0.875rem;
+  font: inherit; font-size: 1.375rem; font-weight: 700; color: var(--encre);
+  background: var(--blanc); border: 3px solid var(--encre); border-radius: var(--rayon);
+}
+.champ::placeholder { color: var(--doux); font-weight: 400; }
+.joueur { display: flex; gap: 0.625rem; align-items: stretch; }
+.joueur .champ { flex: 1; min-width: 0; }
+.retirer {
+  min-width: 6rem; padding: 0 0.75rem; border-radius: var(--rayon);
+  border: 2px solid var(--rouge); background: var(--blanc); color: var(--rouge);
+  font-size: 1.125rem; font-weight: 700;
+}
+
+/* Choix */
+.groupe { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.625rem; }
+.groupe legend { font-weight: 700; padding: 0; margin-bottom: 0.625rem; }
+.puces { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.puce {
+  min-height: 3.5rem; padding: 0 1rem; border-radius: var(--rayon);
+  border: 3px solid var(--encre); background: var(--blanc); font-weight: 700; font-size: 1.25rem;
+}
+.puce-active { background: var(--encre); color: var(--papier); }
+
+.compteur { display: flex; gap: 0.5rem; align-items: stretch; }
+.carre {
+  min-width: 3.5rem; min-height: 4rem; padding: 0 0.25rem; border-radius: var(--rayon);
+  border: 3px solid var(--encre); background: var(--blanc); font-size: 1.25rem; font-weight: 700;
+}
+.valeur-compteur {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  border: 3px solid var(--encre); border-radius: var(--rayon); background: var(--blanc);
+  font-size: 2.125rem; font-weight: 700;
+}
+
+.resultat { border-radius: 0.875rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; border: 2px solid; }
+.resultat-ok { background: var(--vert-fond); border-color: var(--vert); }
+.resultat-ok h2 { color: var(--vert); }
+.resultat-ko { background: #FBE4E2; border-color: var(--rouge); }
+.resultat-ko h2 { color: var(--rouge); }
+
+/* Tableau des scores */
+.defile { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 2px solid var(--encre); border-radius: 0.25rem; background: var(--blanc); }
+.tableau { border-collapse: collapse; width: 100%; min-width: max-content; }
+.tableau th, .tableau td { border: 1px solid var(--trait); padding: 0.5rem 0.4rem; text-align: center; font-size: 1.375rem; min-width: 3.75rem; }
+.tableau thead th { font-size: 1.125rem; background: var(--fond-tableau); }
+.tableau tbody th, .tableau tfoot th { text-align: left; font-size: 1.0625rem; background: var(--fond-tableau); position: sticky; left: 0; z-index: 1; }
+.tableau .total td, .tableau .total th { font-weight: 700; font-size: 1.5rem; border-top: 3px solid var(--encre); }
+.tableau .total th { font-size: 1.1875rem; }
+.tableau .sous td, .tableau .sous th { font-weight: 700; background: var(--fond-tableau); }
+.tableau .tete { background: var(--surligneur); }
+.tableau-yams td { padding: 0; font-size: 1.25rem; }
+.tableau-yams .sous td, .tableau-yams .total td { padding: 0.4rem; }
+.case-yams { width: 100%; min-height: 3rem; border: 0; background: transparent; font-size: 1.25rem; font-weight: 400; }
+.num-manche { min-width: 2.75rem; min-height: 2.75rem; border: 2px solid var(--encre); border-radius: 0.5rem; background: var(--blanc); font-weight: 700; }
+
+.en-tete-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+.badge { display: inline-block; font-size: 1rem; font-weight: 700; background: var(--encre); color: var(--papier); border-radius: 0.5rem; padding: 0.25rem 0.625rem; }
+
+/* Saisie */
+.saisies { display: flex; flex-direction: column; gap: 0.625rem; }
+.saisie {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; min-height: 4rem; padding: 0.5rem 1rem; text-align: left;
+  background: var(--blanc); border: 2px solid var(--trait); border-radius: var(--rayon);
+  font-size: 1.375rem; font-weight: 700;
+}
+.saisie-active { border: 4px solid var(--encre); background: var(--surligneur); }
+.saisie-off { opacity: 0.75; }
+.valeur { font-size: 1.875rem; }
+.grosse-valeur { display: block; text-align: center; font-size: 3rem; font-weight: 700; padding: 0.5rem; background: var(--blanc); border: 3px solid var(--encre); border-radius: var(--rayon); }
+
+.pave { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.625rem; }
+.touche {
+  min-height: 4.25rem; border-radius: var(--rayon); border: 3px solid var(--encre);
+  background: var(--blanc); font-size: 1.875rem; font-weight: 700;
+}
+.touche-texte { font-size: 1.125rem; }
+
+.erreur { color: var(--rouge); font-weight: 700; }
+.pile { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Fin de partie */
+.classement { display: flex; flex-direction: column; gap: 0.75rem; }
+.podium {
+  display: flex; align-items: center; gap: 0.875rem; min-height: 4.5rem; padding: 0.5rem 1rem;
+  background: var(--blanc); border: 2px solid var(--encre); border-radius: var(--rayon);
+}
+.podium-premier { background: var(--surligneur); border-width: 4px; }
+.rang { font-family: "Patrick Hand", cursive; font-size: 2.25rem; min-width: 2rem; }
+.podium .nom { flex: 1; font-size: 1.375rem; font-weight: 700; }
+.podium .pts { font-size: 1.5rem; font-weight: 700; }
+
+/* Boîte de dialogue */
+dialog {
+  width: min(92vw, 30rem); border: 3px solid var(--encre); border-radius: 1rem;
+  padding: 1.25rem; background: var(--papier); color: var(--encre);
+}
+dialog::backdrop { background: rgba(31, 42, 68, 0.6); }
+dialog p { font-size: 1.375rem; font-weight: 700; margin-bottom: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

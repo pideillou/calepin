@@ -1,0 +1,25 @@
+{
+  "name": "calepin",
+  "version": "1.0.0",
+  "description": "Calepin, le carnet de scores pour vos jeux",
+  "scripts": {
+    "test": "node --test tests/calculs.test.mjs",
+    "sync": "npx cap sync android",
+    "android": "npx cap sync android && npx cap open android",
+    "apk": "npx cap sync android && cd android && gradlew assembleDebug",
+    "site": "node scripts/construire-site.mjs",
+    "valider": "java -jar node_modules/vnu-jar/build/dist/vnu.jar --errors-only www/index.html site/index.html && java -jar node_modules/vnu-jar/build/dist/vnu.jar --css www/css/app.css site/site.css"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/patrick-hand": "^5.3.0",
+    "vnu-jar": "^26.11.4"
+  },
+  "private": true
+}

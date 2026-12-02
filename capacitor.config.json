@@ -1,0 +1,8 @@
+{
+  "appId": "app.calepin.scores",
+  "appName": "Calepin",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FBF7EC"
+  }
+}

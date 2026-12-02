@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("app/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("app/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("app/fonts/patrick-hand-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #1F2A44;
+  background-color: #FBF7EC;
+  background-image:
+    linear-gradient(#E4EAF1 1px, transparent 1px),
+    linear-gradient(90deg, #E4EAF1 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+.haut, main, .bas { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+.haut { padding-top: 3rem; text-align: center; }
+.haut img { border-radius: 1.25rem; }
+
+h1 { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 3.5rem; line-height: 1.1; margin: 0.5rem 0 0; }
+h2 { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 2.25rem; margin: 0 0 0.75rem; }
+.accroche { font-size: 1.5rem; margin: 0.5rem 0 2rem; }
+
+main { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.points { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.carte {
+  background: #FFFFFF;
+  border: 2px solid #1F2A44;
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+}
+
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 4rem; padding: 0.75rem 1rem;
+  border-radius: 0.75rem; border: 3px solid #1F2A44;
+  font-size: 1.375rem; font-weight: 700; text-align: center; text-decoration: none;
+}
+.btn-principal { background: #1F2A44; color: #FBF7EC; }
+.btn:focus-visible { outline: 4px solid #1D4ED8; outline-offset: 3px; }
+
+.etapes { margin: 1rem 0 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.bas { padding-top: 2rem; padding-bottom: 3rem; font-size: 1.125rem; color: #3D4660; text-align: center; }

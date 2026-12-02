@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calepin</title>
+<meta name="description" content="Calepin, le carnet de scores pour vos jeux de cartes, de dés et de plein air. Fonctionne sans connexion.">
+<meta name="theme-color" content="#1F2A44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calepin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="evitement" href="#app">Aller au contenu</a>
+<main id="app" tabindex="-1">
+  <h1>Calepin</h1>
+  <p>Chargement…</p>
+  <noscript><p>Calepin a besoin de JavaScript pour fonctionner.</p></noscript>
+</main>
+<dialog id="dialogue" aria-labelledby="dialogue-texte">
+  <form method="dialog">
+    <p id="dialogue-texte"></p>
+    <div class="pile">
+      <button type="submit" value="oui" class="btn btn-principal">Oui</button>
+      <button type="submit" value="non" class="btn btn-secondaire">Annuler</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

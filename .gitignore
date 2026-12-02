@@ -1,0 +1,13 @@
+node_modules/
+dist/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/.idea/
+*.keystore
+*.jks
+android/app/release/
+cles
+cles/
+_to_delete/
