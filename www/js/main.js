@@ -6,7 +6,7 @@ import { calculBelote } from './model/belote.js';
 import { valeurValide, caseParId, SOMME_MIN, SOMME_MAX } from './model/yams.js';
 import * as V from './view/ecrans.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const etat = charger();
 const app = document.getElementById('app');
 const ui = { filtre: '', config: null, saisie: null, tarot: null, belote: null, yams: null, archiveId: null, finId: null, depuisFeuille: false };
@@ -94,6 +94,9 @@ function afficher({ garderPosition = false } = {}) {
     }
     case '#/reglages':
       html = V.reglages(etat.reglages, VERSION);
+      break;
+    case '#/mentions':
+      html = V.mentions(VERSION);
       break;
     default:
       return rediriger('#/');

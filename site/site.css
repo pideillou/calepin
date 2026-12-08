@@ -63,3 +63,8 @@ main { display: flex; flex-direction: column; gap: 1.5rem; }
 .etapes { margin: 1rem 0 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
 
 .bas { padding-top: 2rem; padding-bottom: 3rem; font-size: 1.125rem; color: #3D4660; text-align: center; }
+
+.bas a, .haut a, .carte a { color: #1F2A44; font-weight: 700; }
+.bas a:focus-visible, .haut a:focus-visible, .carte a:focus-visible { outline: 4px solid #1D4ED8; outline-offset: 3px; }
+.carte p { margin: 0 0 0.75rem; }
+.carte p:last-child { margin-bottom: 0; }

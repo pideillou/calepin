@@ -354,5 +354,40 @@ export function reglages(r, version) {
     ${choix('Contraste renforcé', 'contraste', [{ valeur: false, label: 'Non' }, { valeur: true, label: 'Oui' }], r.contraste)}
     <section class="carte"><h2 class="fort">À propos</h2>
       <p class="petit">Calepin, version ${e(version)}. L'app fonctionne sans connexion. Vos parties restent sur ce téléphone, rien n'est envoyé sur internet.</p></section>
+    ${bouton('Mentions légales et confidentialité', 'aller', { data: { route: '#/mentions' } })}
     ${bouton("Effacer tout l'historique", 'vider-historique', { classe: 'btn-danger' })}`;
+}
+
+// ---------- Mentions légales ----------
+const MENTIONS = [
+  ['Éditeur', [
+    "Calepin est édité par PIDEILLOU, un particulier, à titre non professionnel et gratuit. Comme la loi pour la confiance dans l'économie numérique (LCEN) le permet aux particuliers, l'éditeur a choisi de ne pas publier son identité : il l'a communiquée à son hébergeur.",
+    'Contact : pideillou@gmail.com'
+  ]],
+  ['Hébergement', [
+    "Le site de téléchargement et le fichier d'installation sont hébergés par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."
+  ]],
+  ['Vos données', [
+    "Calepin ne collecte aucune donnée. Les noms des joueurs, les scores, l'historique et les réglages sont enregistrés uniquement sur ce téléphone. Ils ne sont envoyés à personne, pas même à l'éditeur. Il n'y a ni compte, ni publicité, ni mesure d'audience.",
+    "Pour effacer vos données, utilisez « Effacer tout l'historique » dans les réglages, ou désinstallez l'application.",
+    'Pour toute question, écrivez à pideillou@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).'
+  ]],
+  ['Noms de jeux et marques', [
+    'Calepin aide à compter les points. Il ne reproduit ni les règles complètes, ni le matériel, ni les visuels des jeux. Certains noms cités, comme Uno, Skyjo, Scrabble, Rummikub, 6 qui prend ou Mölkky, sont des marques qui appartiennent à leurs titulaires. Ils servent seulement à indiquer à quel jeu correspond chaque feuille de score. Calepin n\'est ni affilié à ces titulaires, ni approuvé par eux.'
+  ]],
+  ['Propriété intellectuelle et licences', [
+    'Le nom, le logo, le design et le code de Calepin appartiennent à PIDEILLOU. Ils ne peuvent pas être reproduits sans son accord.',
+    'Calepin utilise des éléments sous licence libre : les polices Atkinson Hyperlegible et Patrick Hand (licence SIL Open Font License 1.1) et Capacitor (licence MIT).'
+  ]],
+  ['Responsabilité', [
+    "Calepin est gratuit et fourni tel quel. L'éditeur fait de son mieux pour que les calculs soient justes, mais il ne peut pas être tenu responsable d'une erreur de score ni d'une perte de données sur ce téléphone."
+  ]]
+];
+
+export function mentions(version) {
+  const sections = MENTIONS.map(([titre, paragraphes]) => `<section class="carte"><h2 class="fort">${e(titre)}</h2>
+      ${paragraphes.map(p => `<p class="petit">${e(p)}</p>`).join('')}</section>`).join('');
+  return `${entete('Mentions légales', { route: '#/reglages', label: 'Réglages' })}
+    <p class="petit">Calepin, version ${e(version)}. Dernière mise à jour : 8 décembre 2026.</p>
+    ${sections}`;
 }

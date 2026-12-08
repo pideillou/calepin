@@ -1,6 +1,6 @@
 // Service worker : met l'app en cache pour qu'elle marche sans connexion.
 // Changez VERSION à chaque mise en ligne pour que les téléphones récupèrent la nouvelle version.
-const VERSION = 'calepin-1.0.0';
+const VERSION = 'calepin-1.0.1';
 const FICHIERS = [
   './',
   'index.html',
